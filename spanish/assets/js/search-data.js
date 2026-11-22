@@ -90,7 +90,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/spanish/blog/";
           },
-        },{id: "post-el-método-de-fibonacci-en-optimización-la-búsqueda-óptima-escondida-en-una-sucesión",
+        },{id: "post-el-método-de-la-bisección-en-optimización-cuando-la-pendiente-señala-el-camino",
+        
+          title: "El método de la bisección en optimización: cuando la pendiente señala el camino...",
+        
+        description: "Un algoritmo secuencial que, mirando solo el signo de la derivada, divide por la mitad el intervalo de incertidumbre en cada iteración.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/spanish/blog/2026/bisection/";
+          
+        },
+      },{id: "post-el-método-de-fibonacci-en-optimización-la-búsqueda-óptima-escondida-en-una-sucesión",
         
           title: "El método de Fibonacci en optimización: la búsqueda óptima escondida en una sucesión...",
         
@@ -635,11 +646,25 @@ ninja.data = [{
           window.open("https://www.semanticscholar.org/author/1401648468", "_blank");
         },
       },{
+        id: 'social-mathscinet_id',
+        title: 'Mathscinet_id',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
+        id: 'social-ucm_portal_id',
+        title: 'Ucm_portal_id',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
         id: 'social-work',
         title: 'Work',
         section: 'Redes sociales',
         handler: () => {
-          window.open("https://blogs.mat.ucm.es/fjmartinc/en/", "_blank");
+          window.open("https://blogs.mat.ucm.es/fjmartinc/", "_blank");
         },
       },{
           id: 'lang-english',

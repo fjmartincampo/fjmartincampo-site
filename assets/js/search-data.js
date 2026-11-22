@@ -90,7 +90,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-the-fibonacci-method-in-optimization-the-optimal-search-hidden-in-a-sequence",
+        },{id: "post-the-bisection-method-in-optimization-when-the-slope-points-the-way",
+        
+          title: "The bisection method in optimization: when the slope points the way",
+        
+        description: "A sequential algorithm that, looking only at the sign of the derivative, halves the interval of uncertainty at each iteration.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/bisection/";
+          
+        },
+      },{id: "post-the-fibonacci-method-in-optimization-the-optimal-search-hidden-in-a-sequence",
         
           title: "The Fibonacci method in optimization: the optimal search hidden in a sequence",
         
@@ -635,11 +646,25 @@ ninja.data = [{
           window.open("https://www.semanticscholar.org/author/1401648468", "_blank");
         },
       },{
+        id: 'social-mathscinet_id',
+        title: 'Mathscinet_id',
+        section: 'Socials',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
+        id: 'social-ucm_portal_id',
+        title: 'Ucm_portal_id',
+        section: 'Socials',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
         id: 'social-work',
         title: 'Work',
         section: 'Socials',
         handler: () => {
-          window.open("https://blogs.mat.ucm.es/fjmartinc/en/", "_blank");
+          window.open("https://blogs.mat.ucm.es/fjmartinc/", "_blank");
         },
       },{
           id: 'lang-spanish',
