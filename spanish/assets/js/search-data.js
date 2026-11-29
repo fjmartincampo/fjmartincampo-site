@@ -90,11 +90,22 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/spanish/blog/";
           },
-        },{id: "post-el-método-de-la-bisección-en-optimización-cuando-la-pendiente-señala-el-camino",
+        },{id: "post-la-interpolación-cuadrática-en-optimización-una-parábola-para-encontrar-el-mínimo",
+        
+          title: "La interpolación cuadrática en optimización: una parábola para encontrar el mínimo",
+        
+        description: "Un algoritmo sin derivadas que sustituye la función por la parábola que pasa por tres puntos y salta directamente a su mínimo.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/spanish/blog/2026/quadinterpolation/";
+          
+        },
+      },{id: "post-el-método-de-la-bisección-en-optimización-cuando-la-pendiente-señala-el-camino",
         
           title: "El método de la bisección en optimización: cuando la pendiente señala el camino...",
         
-        description: "Un algoritmo secuencial que, mirando solo el signo de la derivada, divide por la mitad el intervalo de incertidumbre en cada iteración.",
+        description: "Un algoritmo secuencial que, mirando sólo el signo de la derivada, divide por la mitad el intervalo de incertidumbre en cada iteración.",
         section: "Posts",
         handler: () => {
           

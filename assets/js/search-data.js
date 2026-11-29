@@ -90,7 +90,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-the-bisection-method-in-optimization-when-the-slope-points-the-way",
+        },{id: "post-quadratic-interpolation-in-optimization-a-parabola-to-find-the-minimum",
+        
+          title: "Quadratic interpolation in optimization: a parabola to find the minimum",
+        
+        description: "A derivative-free algorithm that replaces the function with the parabola through three points and jumps directly to its minimum.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/quadinterpolation/";
+          
+        },
+      },{id: "post-the-bisection-method-in-optimization-when-the-slope-points-the-way",
         
           title: "The bisection method in optimization: when the slope points the way",
         

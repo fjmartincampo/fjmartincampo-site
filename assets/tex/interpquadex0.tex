@@ -1,0 +1,95 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns, calc} % Patrón de rayas y cálculo de coordenadas
+
+\begin{document}
+	\definecolor{maincolor1}{RGB}{1,82,142}
+	\definecolor{maincolor2}{RGB}{21,182,184}
+	\definecolor{mygrey}{rgb}{0.41, 0.41, 0.41}
+	\definecolor{discardred}{RGB}{210, 60, 60}
+	\definecolor{slopecolor}{RGB}{230, 150, 30}
+
+	\begin{tikzpicture}
+
+		%% ---------- Vista completa ----------
+		\begin{axis}[
+			name=main,
+			title={$f(x) = e^x - 2x$ \quad (It. 0)},
+			xlabel={$x$},
+			ylabel={$f(x)$},
+			axis lines=left,
+			width=10cm,
+			height=8cm,
+			xmin=-0.2, xmax=3.2,
+			ymin=-1, ymax=15.5,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Curva continua f(x) = e^x - 2x
+			\addplot [domain=0:3, samples=200, color=maincolor1, thick] {exp(x) - 2*x};
+
+			% Puntos actuales
+			\draw[gray!50, dashed] (axis cs:0.0000, -1) -- (axis cs:0.0000, 1.0000);
+			\draw[gray!50, dashed] (axis cs:1.0000, -1) -- (axis cs:1.0000, 0.7183);
+			\draw[gray!50, dashed] (axis cs:3.0000, -1) -- (axis cs:3.0000, 14.0855);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(0.0000, 1.0000) (1.0000, 0.7183) (3.0000, 14.0855)};
+			\node[above, font=\footnotesize, maincolor1] at (axis cs:3.0000, -1) {$x_3$};
+
+			% Mínimo analítico exacto (ln 2, 2 - 2 ln 2)
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0.6931, 0.6137)};
+
+			% Recuadro de la zona ampliada en el panel derecho
+			\draw[gray, dashed, thick] (axis cs:-0.05, 0.2) rectangle (axis cs:1.1, 1.1);
+			\coordinate (zb-ne) at (axis cs:1.1, 1.1);
+			\coordinate (zb-se) at (axis cs:1.1, 0.2);
+
+		\end{axis}
+
+		%% ---------- Ampliación de la zona del mínimo ----------
+		\begin{axis}[
+			name=zoom,
+			at={(main.east)}, anchor=west, xshift=2.2cm,
+			axis lines=box,
+			axis line style={gray, dashed, thick},
+			tick label style={font=\footnotesize},
+			width=7.5cm,
+			height=6cm,
+			xmin=-0.05, xmax=1.1,
+			ymin=0.2, ymax=1.1,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Curva continua f(x) = e^x - 2x
+			\addplot [domain=0:3, samples=200, color=maincolor1, thick] {exp(x) - 2*x};
+
+			% Puntos actuales
+			\draw[gray!50, dashed] (axis cs:0.0000, 0.2) -- (axis cs:0.0000, 1.0000);
+			\draw[gray!50, dashed] (axis cs:1.0000, 0.2) -- (axis cs:1.0000, 0.7183);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(0.0000, 1.0000) (1.0000, 0.7183) (3.0000, 14.0855)};
+			\node[above, font=\footnotesize, maincolor1] at (axis cs:0.0000, 0.2) {$x_1$};
+			\node[above, font=\footnotesize, maincolor1] at (axis cs:1.0000, 0.2) {$x_2$};
+
+			% Mínimo analítico exacto (ln 2, 2 - 2 ln 2)
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0.6931, 0.6137)};
+
+		\end{axis}
+
+		% Líneas de la lupa: unen el recuadro de la vista completa con la ampliación
+		\draw[gray, dashed] (zb-ne) -- (zoom.north west);
+		\draw[gray, dashed] (zb-se) -- (zoom.south west);
+
+		% Icono de lupa sobre la esquina superior derecha de la ampliación
+		\begin{scope}[shift={($(zoom.north east)+(-0.1cm,0.45cm)$)}, gray, line width=1.4pt]
+			\draw (0,0) circle (0.22cm);
+			\draw[line cap=round] (-45:0.22cm) -- (-45:0.55cm);
+		\end{scope}
+
+	\end{tikzpicture}
+\end{document}
