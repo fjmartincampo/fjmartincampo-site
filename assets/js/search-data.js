@@ -90,7 +90,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-quadratic-interpolation-in-optimization-a-parabola-to-find-the-minimum",
+        },{id: "post-cubic-interpolation-in-optimization-value-and-slope-to-find-the-minimum",
+        
+          title: "Cubic interpolation in optimization: value and slope to find the minimum",
+        
+        description: "An algorithm that replaces the function with the cubic polynomial that has the same values and slopes at two points and jumps directly to its minimum.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/cubicinterpolation/";
+          
+        },
+      },{id: "post-quadratic-interpolation-in-optimization-a-parabola-to-find-the-minimum",
         
           title: "Quadratic interpolation in optimization: a parabola to find the minimum",
         

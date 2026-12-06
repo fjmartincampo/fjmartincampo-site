@@ -90,7 +90,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/spanish/blog/";
           },
-        },{id: "post-la-interpolación-cuadrática-en-optimización-una-parábola-para-encontrar-el-mínimo",
+        },{id: "post-la-interpolación-cúbica-en-optimización-el-valor-y-la-pendiente-para-encontrar-el-mínimo",
+        
+          title: "La interpolación cúbica en optimización: el valor y la pendiente para encontrar el...",
+        
+        description: "Un algoritmo que sustituye la función por el polinomio cúbico con sus mismos valores y pendientes en dos puntos y salta directamente a su mínimo.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/spanish/blog/2026/cubicinterpolation/";
+          
+        },
+      },{id: "post-la-interpolación-cuadrática-en-optimización-una-parábola-para-encontrar-el-mínimo",
         
           title: "La interpolación cuadrática en optimización: una parábola para encontrar el mínimo",
         
