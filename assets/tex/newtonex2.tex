@@ -1,0 +1,101 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+	\definecolor{maincolor1}{RGB}{1,82,142}
+	\definecolor{maincolor2}{RGB}{21,182,184}
+	\definecolor{mygrey}{rgb}{0.41, 0.41, 0.41}
+	\definecolor{slopecolor}{RGB}{230, 150, 30}
+
+	\begin{tikzpicture}
+
+		%% ---------- Función y modelo cuadrático ----------
+		\begin{axis}[
+			name=left,
+			title={$f(x) = e^x - 2x$ \quad (It. 2)},
+			xlabel={$x$},
+			ylabel={$f(x)$},
+			axis lines=left,
+			width=9cm,
+			height=7.5cm,
+			xmin=-0.2, xmax=1.6,
+			ymin=0.3, ymax=1.9,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Curva continua f(x) = e^x - 2x
+			\addplot [domain=-0.2:1.6, samples=200, color=maincolor1, thick] {exp(x) - 2*x};
+
+			% Modelo cuadrático en x_{1}: q(x) = f + f'(x - x_k) + f''(x - x_k)^2 / 2
+			\addplot [domain=-0.2:1.6, samples=150, color=slopecolor, very thick, dashed] {0.718282 + (0.718282)*(x - 1.000000) + 0.5*(2.718282)*(x - 1.000000)^2};
+
+			% Iterantes anteriores
+			\addplot [only marks, mark=*, mark size=2pt, color=gray!50] coordinates {(0.0000, 1.0000)};
+
+			% Mínimo analítico exacto (ln 2, 2 - 2 ln 2)
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0.6931, 0.6137)};
+
+			% Punto actual
+			\draw[gray!50, dashed] (axis cs:1.0000, 0.3) -- (axis cs:1.0000, 0.7183);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(1.0000, 0.7183)};
+
+			% Mínimo del modelo (círculo hueco) y nuevo punto evaluado sobre f (relleno)
+			\draw[slopecolor, dashed] (axis cs:0.7358, 0.3) -- (axis cs:0.7358, 0.6234);
+			\addplot [only marks, mark=o, mark size=3pt, color=slopecolor, thick] coordinates {(0.7358, 0.6234)};
+			\addplot [only marks, mark=*, mark size=3pt, color=slopecolor] coordinates {(0.7358, 0.6155)};
+			\node[above, font=\footnotesize, maincolor1] at (axis cs:1.0000, 0.3) {$x_{1}$};
+			\node[above, font=\footnotesize, slopecolor] at (axis cs:0.7358, 0.3) {$x_{2}$};
+
+		\end{axis}
+
+		%% ---------- Derivada y recta tangente ----------
+		\begin{axis}[
+			at={(left.east)}, anchor=west, xshift=1.8cm,
+			title={$f'(x) = e^x - 2$},
+			xlabel={$x$},
+			ylabel={$f'(x)$},
+			axis lines=left,
+			width=9cm,
+			height=7.5cm,
+			xmin=-0.2, xmax=1.6,
+			ymin=-1.4, ymax=3.1,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Eje f'(x) = 0
+			\draw[gray, thin] (axis cs:-0.2, 0) -- (axis cs:1.6, 0);
+
+			% Curva continua f'(x) = e^x - 2
+			\addplot [domain=-0.2:1.6, samples=200, color=maincolor1, thick] {exp(x) - 2};
+
+			% Recta tangente a f' en x_{1}: corta al eje en x_{2}
+			\addplot [domain=0.4858:1.2500, samples=2, color=slopecolor, very thick] {0.718282 + (2.718282)*(x - 1.000000)};
+
+			% Iterantes anteriores
+			\addplot [only marks, mark=*, mark size=2pt, color=gray!50] coordinates {(0.0000, -1.0000)};
+
+			% Raíz exacta de f' (ln 2)
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0.6931, 0)};
+
+			% Punto actual
+			\draw[gray!50, dashed] (axis cs:1.0000, -1.4) -- (axis cs:1.0000, 0.7183);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(1.0000, 0.7183)};
+
+			% Corte de la tangente con el eje (hueco) y nuevo punto sobre f' (relleno)
+			\draw[slopecolor, dashed] (axis cs:0.7358, -1.4) -- (axis cs:0.7358, 0.0871);
+			\addplot [only marks, mark=o, mark size=3pt, color=slopecolor, thick] coordinates {(0.7358, 0)};
+			\addplot [only marks, mark=*, mark size=3pt, color=slopecolor] coordinates {(0.7358, 0.0871)};
+			\node[above, font=\footnotesize, maincolor1] at (axis cs:1.0000, -1.4) {$x_{1}$};
+			\node[above, font=\footnotesize, slopecolor] at (axis cs:0.7358, -1.4) {$x_{2}$};
+
+		\end{axis}
+
+	\end{tikzpicture}
+\end{document}

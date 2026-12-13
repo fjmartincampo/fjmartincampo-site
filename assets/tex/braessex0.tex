@@ -1,0 +1,42 @@
+\documentclass[tikz, border=12pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+
+\begin{document}
+	\definecolor{maincolor1}{RGB}{1,82,142}
+	\definecolor{maincolor2}{RGB}{21,182,184}
+	\definecolor{mygrey}{rgb}{0.41, 0.41, 0.41}
+	\definecolor{slopecolor}{RGB}{230, 150, 30}
+	\definecolor{discardred}{RGB}{210, 60, 60}
+
+	\begin{tikzpicture}[
+		city/.style={circle, draw=mygrey, very thick, fill=white, minimum size=9mm, font=\large\bfseries},
+		lbl/.style={font=\small, inner sep=1pt}
+	]
+		\path[use as bounding box] (-1.2, -4.2) rectangle (14.6, 4.0);
+		\coordinate (O) at (0, 0);
+		\coordinate (A) at (4.5, 2.8);
+		\coordinate (B) at (4.5, -2.8);
+		\coordinate (D) at (9, 0);
+		\draw[line width=3.10pt, maincolor1, line cap=round] (O) -- (A);
+		\node[lbl, align=center, above left=4pt] at ($(O)!0.5!(A)$) {$\frac{x}{100}$\\[-1pt]{\footnotesize 2000 \,$\rightarrow$\, 20\,min}};
+		\draw[line width=3.10pt, maincolor1, line cap=round] (A) -- (D);
+		\node[lbl, align=center, above right=4pt] at ($(A)!0.5!(D)$) {$45$\\[-1pt]{\footnotesize 2000 \,$\rightarrow$\, 45\,min}};
+		\draw[line width=3.10pt, maincolor2, line cap=round] (O) -- (B);
+		\node[lbl, align=center, below left=4pt] at ($(O)!0.5!(B)$) {$45$\\[-1pt]{\footnotesize 2000 \,$\rightarrow$\, 45\,min}};
+		\draw[line width=3.10pt, maincolor2, line cap=round] (B) -- (D);
+		\node[lbl, align=center, below right=4pt] at ($(B)!0.5!(D)$) {$\frac{x}{100}$\\[-1pt]{\footnotesize 2000 \,$\rightarrow$\, 20\,min}};
+		\node[city] at (O) {O};
+		\node[city] at (A) {A};
+		\node[city] at (B) {B};
+		\node[city] at (D) {D};
+		\node[font=\large, anchor=west] at (10.6, 3.4) {$4000$: O\,$\rightarrow$\,D};
+		\draw[line width=3pt, maincolor1, line cap=round] (10.6, 2.4) -- (11.4, 2.4);
+		\node[anchor=west, font=\normalsize] at (11.6, 2.4) {O\,A\,D};
+		\node[anchor=west, font=\normalsize\bfseries, text=black] at (11.6, 1.7999999999999998) {2000 $\cdot$ 65 min};
+		\draw[line width=3pt, maincolor2, line cap=round] (10.6, 0.7999999999999998) -- (11.4, 0.7999999999999998);
+		\node[anchor=west, font=\normalsize] at (11.6, 0.7999999999999998) {O\,B\,D};
+		\node[anchor=west, font=\normalsize\bfseries, text=black] at (11.6, 0.19999999999999984) {2000 $\cdot$ 65 min};
+
+	\end{tikzpicture}
+\end{document}

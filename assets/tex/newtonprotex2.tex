@@ -1,0 +1,128 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+	\definecolor{maincolor1}{RGB}{1,82,142}
+	\definecolor{maincolor2}{RGB}{21,182,184}
+	\definecolor{mygrey}{rgb}{0.41, 0.41, 0.41}
+	\definecolor{discardred}{RGB}{210, 60, 60}
+	\definecolor{slopecolor}{RGB}{230, 150, 30}
+
+	\begin{tikzpicture}
+
+		%% ---------- Función y modelo cuadrático ----------
+		\begin{axis}[
+			name=left,
+			title={$f(x) = x \arctan x - \frac{1}{2}\ln(1 + x^2)$ \quad (It. 1, $\alpha = 1/2$)},
+			xlabel={$x$},
+			ylabel={$f(x)$},
+			axis lines=left,
+			width=9cm,
+			height=7.5cm,
+			xmin=-2.3, xmax=2.3,
+			ymin=-0.8, ymax=1.6,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Intervalo [a, b] = [-2, 2] (fondo gris)
+			\addplot[draw=none, fill=mygrey, opacity=0.1] coordinates {
+				(-2.0, -0.8) (-2.0, 1.6) (2.0, 1.6) (2.0, -0.8)
+			};
+			\draw[mygrey, dashed] (axis cs:-2.0, -0.8) -- (axis cs:-2.0, 1.6);
+			\draw[mygrey, dashed] (axis cs:2.0, -0.8) -- (axis cs:2.0, 1.6);
+			\node[below right, font=\footnotesize, mygrey] at (axis cs:-2.0, 1.6) {$a$};
+			\node[below left, font=\footnotesize, mygrey] at (axis cs:2.0, 1.6) {$b$};
+
+			% Curva continua f(x)
+			\addplot [domain=-2.3:2.3, samples=200, color=maincolor1, thick] {x*rad(atan(x)) - 0.5*ln(1 + x^2)};
+
+			% Modelo cuadrático en x_{0}
+			\addplot [domain=-2.3:2.3, samples=150, color=slopecolor, very thick, dashed] {0.884863 + (0.982794)*(x - 1.500000) + 0.5*(0.307692)*(x - 1.500000)^2};
+			% Mínimo del modelo (paso de Newton completo, alpha = 1)
+			\addplot [only marks, mark=o, mark size=3pt, color=slopecolor, thick] coordinates {(-1.6941, -0.6847)};
+
+			% Mínimo exacto (0, 0)
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0, 0)};
+
+			% Paso completo rechazado: f no disminuye
+			\draw[discardred, dashed, opacity=0.4] (axis cs:-1.6941, -0.8) -- (axis cs:-1.6941, 1.0811);
+			\addplot [only marks, mark=x, mark size=5pt, color=discardred, very thick, opacity=0.4] coordinates {(-1.6941, 1.0811)};
+			\node[right, xshift=4pt, font=\footnotesize, discardred, opacity=0.4] at (axis cs:-1.6941, 1.0811) {$x_{0} + p$};
+
+			% Punto actual
+			\draw[gray!50, dashed] (axis cs:1.5000, -0.8) -- (axis cs:1.5000, 0.8849);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(1.5000, 0.8849)};
+			\node[above, font=\footnotesize, maincolor1] at (axis cs:1.5000, -0.8) {$x_{0}$};
+
+			% Nuevo punto aceptado
+			\draw[slopecolor, dashed] (axis cs:-0.0970, -0.8) -- (axis cs:-0.0970, 0.0047);
+			\addplot [only marks, mark=*, mark size=3pt, color=slopecolor] coordinates {(-0.0970, 0.0047)};
+			\node[above, font=\footnotesize, slopecolor] at (axis cs:-0.0970, -0.8) {$x_{1}$};
+
+			% Longitud del paso: p (completo) y alpha p (aceptado)
+			\draw[-latex, discardred, thick, opacity=0.4] (axis cs:1.5000, 1.30) -- node[above, font=\footnotesize] {$p$} (axis cs:-1.6941, 1.30);
+			\draw[-latex, slopecolor, thick] (axis cs:1.5000, 1.18) -- node[below, font=\footnotesize] {$\alpha p$} (axis cs:-0.0970, 1.18);
+
+		\end{axis}
+
+		%% ---------- Derivada y recta tangente ----------
+		\begin{axis}[
+			at={(left.east)}, anchor=west, xshift=1.8cm,
+			title={$f'(x) = \arctan x$},
+			xlabel={$x$},
+			ylabel={$f'(x)$},
+			axis lines=left,
+			width=9cm,
+			height=7.5cm,
+			xmin=-2.3, xmax=2.3,
+			ymin=-1.3, ymax=1.3,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Intervalo [a, b] = [-2, 2] (fondo gris)
+			\addplot[draw=none, fill=mygrey, opacity=0.1] coordinates {
+				(-2.0, -1.3) (-2.0, 1.3) (2.0, 1.3) (2.0, -1.3)
+			};
+			\draw[mygrey, dashed] (axis cs:-2.0, -1.3) -- (axis cs:-2.0, 1.3);
+			\draw[mygrey, dashed] (axis cs:2.0, -1.3) -- (axis cs:2.0, 1.3);
+			\node[below right, font=\footnotesize, mygrey] at (axis cs:-2.0, 1.3) {$a$};
+			\node[below left, font=\footnotesize, mygrey] at (axis cs:2.0, 1.3) {$b$};
+
+			% Eje f'(x) = 0
+			\draw[gray, thin] (axis cs:-2.3, 0) -- (axis cs:2.3, 0);
+
+			% Curva continua f'(x) = arctan x
+			\addplot [domain=-2.3:2.3, samples=200, color=maincolor1, thick] {rad(atan(x))};
+
+			% Recta tangente a f' en x_{0}: corta al eje en el paso de Newton completo
+			\addplot [domain=-1.9441:1.7500, samples=2, color=slopecolor, very thick] {0.982794 + (0.307692)*(x - 1.500000)};
+			\addplot [only marks, mark=o, mark size=3pt, color=slopecolor, thick] coordinates {(-1.6941, 0)};
+
+			% Raíz exacta de f'
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0, 0)};
+
+			% Paso completo rechazado
+			\addplot [only marks, mark=x, mark size=5pt, color=discardred, very thick, opacity=0.4] coordinates {(-1.6941, -1.0375)};
+			\node[above, font=\footnotesize, discardred, opacity=0.4] at (axis cs:-1.6941, -1.3) {$x_{0} + p$};
+
+			% Punto actual
+			\draw[gray!50, dashed] (axis cs:1.5000, -1.3) -- (axis cs:1.5000, 0.9828);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(1.5000, 0.9828)};
+			\node[above, font=\footnotesize, maincolor1] at (axis cs:1.5000, -1.3) {$x_{0}$};
+
+			% Nuevo punto aceptado
+			\draw[slopecolor, dashed] (axis cs:-0.0970, -1.3) -- (axis cs:-0.0970, 0.0000);
+			\addplot [only marks, mark=*, mark size=3pt, color=slopecolor] coordinates {(-0.0970, -0.0967)};
+			\node[above, font=\footnotesize, slopecolor] at (axis cs:-0.0970, -1.3) {$x_{1}$};
+
+		\end{axis}
+
+	\end{tikzpicture}
+\end{document}

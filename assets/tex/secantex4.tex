@@ -1,0 +1,105 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+	\definecolor{maincolor1}{RGB}{1,82,142}
+	\definecolor{maincolor2}{RGB}{21,182,184}
+	\definecolor{mygrey}{rgb}{0.41, 0.41, 0.41}
+	\definecolor{slopecolor}{RGB}{230, 150, 30}
+
+	\begin{tikzpicture}
+
+		%% ---------- Función y modelo cuadrático ----------
+		\begin{axis}[
+			name=left,
+			title={$f(x) = e^x - 2x$ \quad (It. 4)},
+			xlabel={$x$},
+			ylabel={$f(x)$},
+			axis lines=left,
+			width=9cm,
+			height=7.5cm,
+			xmin=-0.2, xmax=1.6,
+			ymin=0.3, ymax=1.9,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Curva continua f(x) = e^x - 2x
+			\addplot [domain=-0.2:1.6, samples=200, color=maincolor1, thick] {exp(x) - 2*x};
+
+			% Modelo cuadrático en x_{4} con f'' sustituida por la pendiente de la secante
+			\addplot [domain=-0.2:1.6, samples=150, color=slopecolor, very thick, dashed] {0.613707 + (0.001869)*(x - 0.694081) + 0.5*(1.984565)*(x - 0.694081)^2};
+
+			% Mínimo analítico exacto (ln 2, 2 - 2 ln 2)
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0.6931, 0.6137)};
+
+			% Iterantes anteriores
+			\addplot [only marks, mark=*, mark size=2pt, color=gray!50] coordinates {(0.0000, 1.0000) (1.0000, 0.7183) (0.5820, 0.6256)};
+
+			% Puntos actuales
+			\draw[gray!50, dashed] (axis cs:0.6767, 0.3) -- (axis cs:0.6767, 0.6140);
+			\draw[gray!50, dashed] (axis cs:0.6941, 0.3) -- (axis cs:0.6941, 0.6137);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(0.6767, 0.6140) (0.6941, 0.6137)};
+
+			% Mínimo del modelo (círculo hueco) y nuevo punto evaluado sobre f (relleno)
+			\draw[slopecolor, dashed] (axis cs:0.6931, 0.3) -- (axis cs:0.6931, 0.6137);
+			\addplot [only marks, mark=o, mark size=3pt, color=slopecolor, thick] coordinates {(0.6931, 0.6137)};
+			\addplot [only marks, mark=*, mark size=3pt, color=slopecolor] coordinates {(0.6931, 0.6137)};
+			\node[above left, font=\footnotesize, maincolor1] at (axis cs:0.6767, 0.3) {$x_{3}$};
+			\node[above left, yshift=12pt, font=\footnotesize, slopecolor] at (axis cs:0.6931, 0.3) {$x_{5}$};
+			\node[above right, font=\footnotesize, maincolor1] at (axis cs:0.6941, 0.3) {$x_{4}$};
+
+		\end{axis}
+
+		%% ---------- Derivada y recta secante ----------
+		\begin{axis}[
+			at={(left.east)}, anchor=west, xshift=1.8cm,
+			title={$f'(x) = e^x - 2$},
+			xlabel={$x$},
+			ylabel={$f'(x)$},
+			axis lines=left,
+			width=9cm,
+			height=7.5cm,
+			xmin=-0.2, xmax=1.6,
+			ymin=-1.4, ymax=3.1,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Eje f'(x) = 0
+			\draw[gray, thin] (axis cs:-0.2, 0) -- (axis cs:1.6, 0);
+
+			% Curva continua f'(x) = e^x - 2
+			\addplot [domain=-0.2:1.6, samples=200, color=maincolor1, thick] {exp(x) - 2};
+
+			% Recta secante por x_{3} y x_{4}: corta al eje en x_{5}
+			\addplot [domain=0.5267:0.8441, samples=2, color=slopecolor, very thick] {0.001869 + (1.984565)*(x - 0.694081)};
+
+			% Raíz exacta de f' (ln 2)
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0.6931, 0)};
+
+			% Iterantes anteriores
+			\addplot [only marks, mark=*, mark size=2pt, color=gray!50] coordinates {(0.0000, -1.0000) (1.0000, 0.7183) (0.5820, -0.2104)};
+
+			% Puntos actuales
+			\draw[gray!50, dashed] (axis cs:0.6767, -1.4) -- (axis cs:0.6767, -0.0326);
+			\draw[gray!50, dashed] (axis cs:0.6941, -1.4) -- (axis cs:0.6941, 0.0019);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(0.6767, -0.0326) (0.6941, 0.0019)};
+
+			% Corte de la secante con el eje (hueco) y nuevo punto sobre f' (relleno)
+			\draw[slopecolor, dashed] (axis cs:0.6931, -1.4) -- (axis cs:0.6931, 0.0000);
+			\addplot [only marks, mark=o, mark size=3pt, color=slopecolor, thick] coordinates {(0.6931, 0)};
+			\addplot [only marks, mark=*, mark size=3pt, color=slopecolor] coordinates {(0.6931, -0.0000)};
+			\node[above left, font=\footnotesize, maincolor1] at (axis cs:0.6767, -1.4) {$x_{3}$};
+			\node[above left, yshift=12pt, font=\footnotesize, slopecolor] at (axis cs:0.6931, -1.4) {$x_{5}$};
+			\node[above right, font=\footnotesize, maincolor1] at (axis cs:0.6941, -1.4) {$x_{4}$};
+
+		\end{axis}
+
+	\end{tikzpicture}
+\end{document}

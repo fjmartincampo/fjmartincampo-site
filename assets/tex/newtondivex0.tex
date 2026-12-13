@@ -1,0 +1,88 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+	\definecolor{maincolor1}{RGB}{1,82,142}
+	\definecolor{maincolor2}{RGB}{21,182,184}
+	\definecolor{mygrey}{rgb}{0.41, 0.41, 0.41}
+	\definecolor{discardred}{RGB}{210, 60, 60}
+	\definecolor{slopecolor}{RGB}{230, 150, 30}
+
+	\begin{tikzpicture}
+
+		%% ---------- Función y modelo cuadrático ----------
+		\begin{axis}[
+			name=left,
+			title={$f(x) = x \arctan x - \frac{1}{2}\ln(1 + x^2)$ \quad (It. 0)},
+			xlabel={$x$},
+			ylabel={$f(x)$},
+			axis lines=left,
+			width=9cm,
+			height=7.5cm,
+			xmin=-6.0, xmax=6.0,
+			ymin=-3.6, ymax=7.0,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Zona de convergencia del método de Newton: |x0| < 1.3917
+			\addplot[draw=none, fill=maincolor2, opacity=0.12] coordinates {
+				(-1.3917, -3.6) (-1.3917, 7.0) (1.3917, 7.0) (1.3917, -3.6)
+			};
+
+			% Curva continua f(x)
+			\addplot [domain=-6.0:6.0, samples=200, color=maincolor1, thick] {x*rad(atan(x)) - 0.5*ln(1 + x^2)};
+
+			% Mínimo exacto (0, 0)
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0, 0)};
+
+			% Punto actual
+			\draw[gray!50, dashed] (axis cs:1.5000, -3.6) -- (axis cs:1.5000, 0.8849);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(1.5000, 0.8849)};
+			\node[above, font=\footnotesize, maincolor1] at (axis cs:1.5000, -3.6) {$x_{0}$};
+
+		\end{axis}
+
+		%% ---------- Derivada y recta tangente ----------
+		\begin{axis}[
+			at={(left.east)}, anchor=west, xshift=1.8cm,
+			title={$f'(x) = \arctan x$},
+			xlabel={$x$},
+			ylabel={$f'(x)$},
+			axis lines=left,
+			width=9cm,
+			height=7.5cm,
+			xmin=-6.0, xmax=6.0,
+			ymin=-1.8, ymax=1.8,
+			grid style={line width=.1pt, draw=gray!20},
+			major grid style={line width=.2pt, draw=gray!50},
+			minor tick num=1,
+			clip mode=individual
+			]
+
+			% Zona de convergencia del método de Newton: |x0| < 1.3917
+			\addplot[draw=none, fill=maincolor2, opacity=0.12] coordinates {
+				(-1.3917, -1.8) (-1.3917, 1.8) (1.3917, 1.8) (1.3917, -1.8)
+			};
+
+			% Eje f'(x) = 0
+			\draw[gray, thin] (axis cs:-6.0, 0) -- (axis cs:6.0, 0);
+
+			% Curva continua f'(x) = arctan x
+			\addplot [domain=-6.0:6.0, samples=200, color=maincolor1, thick] {rad(atan(x))};
+
+			% Raíz exacta de f'
+			\addplot [only marks, mark=diamond*, mark size=4pt, color=maincolor2, thick] coordinates {(0, 0)};
+
+			% Punto actual
+			\draw[gray!50, dashed] (axis cs:1.5000, -1.8) -- (axis cs:1.5000, 0.9828);
+			\addplot [only marks, mark=*, mark size=3pt, color=maincolor2] coordinates {(1.5000, 0.9828)};
+			\node[above, font=\footnotesize, maincolor1] at (axis cs:1.5000, -1.8) {$x_{0}$};
+
+		\end{axis}
+
+	\end{tikzpicture}
+\end{document}

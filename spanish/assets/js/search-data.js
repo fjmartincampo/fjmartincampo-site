@@ -90,7 +90,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/spanish/blog/";
           },
-        },{id: "post-la-interpolación-cúbica-en-optimización-el-valor-y-la-pendiente-para-encontrar-el-mínimo",
+        },{id: "post-cómo-usa-el-método-de-newton-la-curvatura-para-encontrar-el-mínimo",
+        
+          title: "Cómo usa el método de Newton la curvatura para encontrar el mínimo",
+        
+        description: "Una parábola en cada iteración y un salto directo a su mínimo.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/spanish/blog/2026/newton/";
+          
+        },
+      },{id: "post-la-interpolación-cúbica-en-optimización-el-valor-y-la-pendiente-para-encontrar-el-mínimo",
         
           title: "La interpolación cúbica en optimización: el valor y la pendiente para encontrar el...",
         
@@ -598,18 +609,67 @@ ninja.data = [{
           section: "Proyectos",handler: () => {
               window.location.href = "/spanish/projects/project-9/";
             },},{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=HZnCRN0AAAAJ", "_blank");
+        },
+      },{
+        id: 'social-scopus',
+        title: 'Scopus',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("https://www.scopus.com/authid/detail.uri?authorId=36350160600", "_blank");
+        },
+      },{
+        id: 'social-publons',
+        title: 'Publons',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("https://publons.com/a/D-8609-2012/", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("https://orcid.org/0000-0001-7584-4062", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/F-Javier-Martin-Campo/", "_blank");
+        },
+      },{
+        id: 'social-semanticscholar',
+        title: 'Semantic Scholar',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("https://www.semanticscholar.org/author/66716597", "_blank");
+        },
+      },{
+        id: 'social-mathscinet_id',
+        title: 'Mathscinet_id',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
+        id: 'social-ucm_portal_id',
+        title: 'Ucm_portal_id',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
         id: 'social-dblp',
         title: 'DBLP',
         section: 'Redes sociales',
         handler: () => {
           window.open("https://dblp.org/pid/76/9516.html", "_blank");
-        },
-      },{
-        id: 'social-email',
-        title: 'Enviar un email',
-        section: 'Redes sociales',
-        handler: () => {
-          window.open("mailto:%6A%61%76%69%65%72.%6D%61%72%74%69%6E.%63%61%6D%70%6F@%6D%61%74.%75%63%6D.%65%73", "_blank");
         },
       },{
         id: 'social-github',
@@ -626,60 +686,11 @@ ninja.data = [{
           window.open("https://www.linkedin.com/in/f-javier-martín-campo-b4a1583b5", "_blank");
         },
       },{
-        id: 'social-orcid',
-        title: 'ORCID',
+        id: 'social-email',
+        title: 'Enviar un email',
         section: 'Redes sociales',
         handler: () => {
-          window.open("https://orcid.org/0000-0001-7584-4062", "_blank");
-        },
-      },{
-        id: 'social-publons',
-        title: 'Publons',
-        section: 'Redes sociales',
-        handler: () => {
-          window.open("https://publons.com/a/D-8609-2012/", "_blank");
-        },
-      },{
-        id: 'social-researchgate',
-        title: 'ResearchGate',
-        section: 'Redes sociales',
-        handler: () => {
-          window.open("https://www.researchgate.net/profile/F-Javier-Martin-Campo/", "_blank");
-        },
-      },{
-        id: 'social-scholar',
-        title: 'Google Scholar',
-        section: 'Redes sociales',
-        handler: () => {
-          window.open("https://scholar.google.com/citations?user=HZnCRN0AAAAJ", "_blank");
-        },
-      },{
-        id: 'social-scopus',
-        title: 'Scopus',
-        section: 'Redes sociales',
-        handler: () => {
-          window.open("https://www.scopus.com/authid/detail.uri?authorId=36350160600", "_blank");
-        },
-      },{
-        id: 'social-semanticscholar',
-        title: 'Semantic Scholar',
-        section: 'Redes sociales',
-        handler: () => {
-          window.open("https://www.semanticscholar.org/author/1401648468", "_blank");
-        },
-      },{
-        id: 'social-mathscinet_id',
-        title: 'Mathscinet_id',
-        section: 'Redes sociales',
-        handler: () => {
-          window.open("", "_blank");
-        },
-      },{
-        id: 'social-ucm_portal_id',
-        title: 'Ucm_portal_id',
-        section: 'Redes sociales',
-        handler: () => {
-          window.open("", "_blank");
+          window.open("mailto:%6A%61%76%69%65%72.%6D%61%72%74%69%6E.%63%61%6D%70%6F@%6D%61%74.%75%63%6D.%65%73", "_blank");
         },
       },{
         id: 'social-work',

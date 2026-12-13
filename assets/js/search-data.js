@@ -90,7 +90,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-cubic-interpolation-in-optimization-value-and-slope-to-find-the-minimum",
+        },{id: "post-how-newton-39-s-method-uses-curvature-to-find-the-minimum",
+        
+          title: "How Newton&#39;s method uses curvature to find the minimum",
+        
+        description: "A parabola at each iteration and a direct jump to its minimum.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/newton/";
+          
+        },
+      },{id: "post-cubic-interpolation-in-optimization-value-and-slope-to-find-the-minimum",
         
           title: "Cubic interpolation in optimization: value and slope to find the minimum",
         
@@ -598,18 +609,67 @@ ninja.data = [{
           section: "Projects",handler: () => {
               window.location.href = "/projects/project-9/";
             },},{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=HZnCRN0AAAAJ", "_blank");
+        },
+      },{
+        id: 'social-scopus',
+        title: 'Scopus',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.scopus.com/authid/detail.uri?authorId=36350160600", "_blank");
+        },
+      },{
+        id: 'social-publons',
+        title: 'Publons',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://publons.com/a/D-8609-2012/", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0001-7584-4062", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/F-Javier-Martin-Campo/", "_blank");
+        },
+      },{
+        id: 'social-semanticscholar',
+        title: 'Semantic Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.semanticscholar.org/author/66716597", "_blank");
+        },
+      },{
+        id: 'social-mathscinet_id',
+        title: 'Mathscinet_id',
+        section: 'Socials',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
+        id: 'social-ucm_portal_id',
+        title: 'Ucm_portal_id',
+        section: 'Socials',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
         id: 'social-dblp',
         title: 'DBLP',
         section: 'Socials',
         handler: () => {
           window.open("https://dblp.org/pid/76/9516.html", "_blank");
-        },
-      },{
-        id: 'social-email',
-        title: 'Send an email',
-        section: 'Socials',
-        handler: () => {
-          window.open("mailto:%6A%61%76%69%65%72.%6D%61%72%74%69%6E.%63%61%6D%70%6F@%6D%61%74.%75%63%6D.%65%73", "_blank");
         },
       },{
         id: 'social-github',
@@ -626,60 +686,11 @@ ninja.data = [{
           window.open("https://www.linkedin.com/in/f-javier-martín-campo-b4a1583b5", "_blank");
         },
       },{
-        id: 'social-orcid',
-        title: 'ORCID',
+        id: 'social-email',
+        title: 'Send an email',
         section: 'Socials',
         handler: () => {
-          window.open("https://orcid.org/0000-0001-7584-4062", "_blank");
-        },
-      },{
-        id: 'social-publons',
-        title: 'Publons',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://publons.com/a/D-8609-2012/", "_blank");
-        },
-      },{
-        id: 'social-researchgate',
-        title: 'ResearchGate',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://www.researchgate.net/profile/F-Javier-Martin-Campo/", "_blank");
-        },
-      },{
-        id: 'social-scholar',
-        title: 'Google Scholar',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://scholar.google.com/citations?user=HZnCRN0AAAAJ", "_blank");
-        },
-      },{
-        id: 'social-scopus',
-        title: 'Scopus',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://www.scopus.com/authid/detail.uri?authorId=36350160600", "_blank");
-        },
-      },{
-        id: 'social-semanticscholar',
-        title: 'Semantic Scholar',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://www.semanticscholar.org/author/1401648468", "_blank");
-        },
-      },{
-        id: 'social-mathscinet_id',
-        title: 'Mathscinet_id',
-        section: 'Socials',
-        handler: () => {
-          window.open("", "_blank");
-        },
-      },{
-        id: 'social-ucm_portal_id',
-        title: 'Ucm_portal_id',
-        section: 'Socials',
-        handler: () => {
-          window.open("", "_blank");
+          window.open("mailto:%6A%61%76%69%65%72.%6D%61%72%74%69%6E.%63%61%6D%70%6F@%6D%61%74.%75%63%6D.%65%73", "_blank");
         },
       },{
         id: 'social-work',
