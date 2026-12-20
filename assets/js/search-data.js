@@ -90,7 +90,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-how-newton-39-s-method-uses-curvature-to-find-the-minimum",
+        },{id: "post-why-newton-39-s-method-should-be-safeguarded",
+        
+          title: "Why Newton&#39;s method should be safeguarded",
+        
+        description: "An interval and the requirement that the function decrease at every step to stay on course.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/safeguardednewton/";
+          
+        },
+      },{id: "post-how-newton-39-s-method-uses-curvature-to-find-the-minimum",
         
           title: "How Newton&#39;s method uses curvature to find the minimum",
         
@@ -670,6 +681,27 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("https://dblp.org/pid/76/9516.html", "_blank");
+        },
+      },{
+        id: 'social-lens_id',
+        title: 'Lens_id',
+        section: 'Socials',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
+        id: 'social-dialnet_id',
+        title: 'Dialnet_id',
+        section: 'Socials',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
+        id: 'social-zbmath_id',
+        title: 'Zbmath_id',
+        section: 'Socials',
+        handler: () => {
+          window.open("", "_blank");
         },
       },{
         id: 'social-github',

@@ -90,7 +90,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/spanish/blog/";
           },
-        },{id: "post-cómo-usa-el-método-de-newton-la-curvatura-para-encontrar-el-mínimo",
+        },{id: "post-por-qué-conviene-proteger-el-método-de-newton",
+        
+          title: "Por qué conviene proteger el método de Newton",
+        
+        description: "Un intervalo y la exigencia de que la función baje en cada paso para no perder el rumbo.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/spanish/blog/2026/safeguardednewton/";
+          
+        },
+      },{id: "post-cómo-usa-el-método-de-newton-la-curvatura-para-encontrar-el-mínimo",
         
           title: "Cómo usa el método de Newton la curvatura para encontrar el mínimo",
         
@@ -670,6 +681,27 @@ ninja.data = [{
         section: 'Redes sociales',
         handler: () => {
           window.open("https://dblp.org/pid/76/9516.html", "_blank");
+        },
+      },{
+        id: 'social-lens_id',
+        title: 'Lens_id',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
+        id: 'social-dialnet_id',
+        title: 'Dialnet_id',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
+        id: 'social-zbmath_id',
+        title: 'Zbmath_id',
+        section: 'Redes sociales',
+        handler: () => {
+          window.open("", "_blank");
         },
       },{
         id: 'social-github',
